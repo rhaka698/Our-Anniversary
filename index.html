@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Anniversary — 12-12-25</title>
+  <style>
+    :root{
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.08);
+      --accent: rgba(255,182,193,0.12);
+      --text: #fff;
+      --muted: rgba(255,255,255,0.8);
+      --shadow: 0 8px 30px rgba(0,0,0,0.4);
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:#000}
+
+    /* Background video */
+    .bg-video{
+      position:fixed;inset:0;z-index:-2;object-fit:cover;width:100%;height:100%;filter:brightness(0.55) saturate(1.05);
+    }
+    .overlay{
+      position:fixed;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.45));z-index:-1;
+    }
+
+    /* Center card */
+    .center {
+      min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+    }
+    .card{
+      width:min(880px,96%);background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.02));border-radius:18px;padding:28px;box-shadow:var(--shadow);backdrop-filter: blur(6px) saturate(1.08);
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    header{display:flex;align-items:center;gap:14px}
+    .logo{
+      width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#ff9aa2,#ffd1dc);display:grid;place-items:center;font-weight:700;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,0.35);
+    }
+    h1{margin:0;font-size:20px;color:var(--text)}
+    p.lead{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+    .enter-wrap{display:flex;gap:12px;align-items:center;margin-top:22px}
+    .enter-btn{
+      background:linear-gradient(90deg,#ff8fa3,#ffb3c7);border:0;padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(255,140,160,0.12);
+    }
+    .date-badge{font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.04);font-size:14px}
+
+    .content{margin-top:18px;display:grid;grid-template-columns:1fr;gap:16px}
+
+    .message{
+      padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);color:var(--text);line-height:1.6;opacity:0;transform:translateY(8px);transition:all 520ms cubic-bezier(.2,.9,.28,1);
+    }
+    .message.show{opacity:1;transform:none}
+
+    .small{font-size:13px;color:var(--muted)}
+
+    .music{display:flex;gap:12px;align-items:center}
+    .spotify-embed{width:100%;max-width:540px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.04)}
+
+    footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--muted);font-size:13px}
+
+    @media (max-width:520px){
+      .card{padding:18px;border-radius:14px}
+      .logo{width:54px;height:54px}
+      h1{font-size:18px}
+    }
+  </style>
+</head>
+<body>
+
+  <video class="bg-video" autoplay muted loop playsinline id="bgvid">
+    <source src="background.mp4" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+
+  <main class="center">
+    <section class="card" role="main">
+      <header>
+        <div class="logo">12</div>
+        <div>
+          <h1>Untukmu — Malam Anniversary</h1>
+          <p class="lead">Tanggal istimewa: <strong>12-12-25</strong> · Sebuah kejutan kecil dari mamass ✨</p>
+        </div>
+      </header>
+
+      <div class="enter-wrap">
+        <button class="enter-btn" id="enterBtn">12-12-25</button>
+        <div class="date-badge">Tekan untuk masuk</div>
+      </div>
+
+      <div class="content">
+        <div class="music small">
+          <div class="spotify-embed">
+            <iframe src="https://open.spotify.com/embed/track/4rcuS31IcZynp91dqvmhmA?si=fUO3N0fyS_Gshw0okKNVdA" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+          </div>
+          <div class="small">Musik pilihan untuk malam ini ♫</div>
+        </div>
+
+        <article class="message" id="messageBox" aria-hidden="true">
+          <p>Sayangku, malam ini kita merayakan satu tahun perjalanan kita ✨🥰</p>
+
+          <p>Maaf tadi sempat ribet—mamass harus buka Brimo sebentar. Terima kasih karena selalu menemani dan sabar sampai di sini. Aku nggak akan menyerah untuk kita; insyaAllah aku akan berusaha sebaik mungkin untuk mewujudkan impian kita bersama.</p>
+
+          <p>Minta maaf untuk semua khilaf dan salah selama setahun ini—kecil atau besar. Semoga kamu di sana sabar, dan semoga semua urusanmu segera selesai. Hadiah dari mamass mungkin agak terlambat, tapi itu karena mamass ingin yang terbaik untukmu ❤️</p>
+
+          <p>Kita jalani semua ini bersama: susahmu adalah susahku, bahagiamu adalah bahagiaku. Tolong jangan pergi—aku ingin terus dipeluk sama kebahagiaan yang kita bangun bersama. I love you, now and forever.</p>
+
+          <p style="margin-top:12px;" class="small">— Mamass 🥰💞</p>
+        </article>
+
+      </div>
+
+      <footer>
+        <div class="small">Tips: ganti file video: <code>background.mp4</code></div>
+        <div class="small">Jika ingin tombol buka otomatis: ubah preferensi di file JS</div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const btn = document.getElementById('enterBtn');
+    const msg = document.getElementById('messageBox');
+    const vid = document.getElementById('bgvid');
+
+    btn.addEventListener('click', ()=>{
+      msg.classList.toggle('show');
+      msg.setAttribute('aria-hidden', msg.classList.contains('show') ? 'false' : 'true');
+
+      if(vid && vid.paused){
+        vid.play().catch(()=>{});
+      }
+
+      if(msg.classList.contains('show')) msg.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+
+    function handleResize(){
+      if(window.innerWidth < 480 && !vid.paused){
+        vid.pause();
+      }
+    }
+    window.addEventListener('resize', handleResize);
+    handleResize();
+  </script>
+</body>
+</html>
